@@ -1,0 +1,22 @@
+{
+  "name": "video-gen-v2",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "new": "node tools/new_project.mjs",
+    "audio": "node tools/audio.mjs",
+    "fetch": "node tools/fetch_assets.mjs",
+    "qa": "node tools/qa_check.mjs",
+    "check": "node tools/check.mjs",
+    "demo:preview": "node tools/render.mjs --demo --preview",
+    "demo:sheet": "node tools/render.mjs --demo --sheet",
+    "preview": "node tools/render.mjs --preview",
+    "sheet": "node tools/render.mjs --sheet",
+    "final": "node tools/render.mjs --final"
+  },
+  "dependencies": {
+    "playwright": "^1.50.0",
+    "three": "^0.170.0"
+  }
+}

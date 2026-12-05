@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="data:," />
+    <title>Video Gen v2</title>
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #000;
+        font-family: -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Arial, sans-serif;
+      }
+      #stage {
+        position: relative;
+        width: 100vw;
+        height: 100vh;
+        overflow: hidden;
+      }
+      canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+      #hud {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+      }
+      #pill {
+        position: absolute;
+        top: 6.5%;
+        left: 50%;
+        transform: translateX(-50%);
+        padding: 1.1vh 2.8vw;
+        border-radius: 999px;
+        background: rgba(6, 13, 26, 0.84);
+        border: 2px solid rgba(79, 209, 232, 0.7);
+        color: #dff8ff;
+        font-weight: 800;
+        font-size: clamp(14px, 3.2vw, 34px);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        white-space: nowrap;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+        opacity: 0;
+      }
+      #pill.warn {
+        border-color: rgba(255, 90, 118, 0.85);
+        color: #ffdbe2;
+      }
+      #caption-wrap {
+        position: absolute;
+        left: 6%;
+        right: 6%;
+        bottom: 20%;
+        display: flex;
+        justify-content: center;
+      }
+      #caption {
+        color: #ffffff;
+        font-weight: 900;
+        font-size: clamp(28px, 7.2vw, 76px);
+        line-height: 1.12;
+        text-align: center;
+        -webkit-text-stroke: 0.13em #000000;
+        paint-order: stroke fill;
+        text-shadow:
+          0 5px 14px rgba(0, 0, 0, 0.92),
+          0 0 4px #000000;
+        transform-origin: center;
+      }
+      #caption .hi { color: #ffd43b; }
+      #vignette {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at 50% 45%, transparent 56%, rgba(0, 0, 0, 0.52) 100%);
+      }
+      #fade-black {
+        position: absolute;
+        inset: 0;
+        background: #000;
+        opacity: 0;
+      }
+    </style>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "/node_modules/three/build/three.module.js",
+          "three/addons/": "/node_modules/three/examples/jsm/",
+          "@core/": "/src/core/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div id="stage">
+      <div id="hud">
+        <div id="vignette"></div>
+        <div id="fade-black"></div>
+        <div id="pill"></div>
+        <div id="caption-wrap">
+          <div id="caption"></div>
+        </div>
+      </div>
+    </div>
+    <script type="module">
+      const params = new URLSearchParams(window.location.search);
+      const slug = params.get('project');
+      if (!slug || !/^[a-zA-Z0-9_-]+$/.test(slug)) {
+        throw new Error('Missing or invalid ?project=<slug> query parameter');
+      }
+      window.ACTIVE_PROJECT = slug;
+      await import(`/projects/${slug}/scene.js`);
+    </script>
+  </body>
+</html>

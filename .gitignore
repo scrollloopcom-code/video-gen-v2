@@ -1,0 +1,5 @@
+node_modules/
+.DS_Store
+projects/*/renders/*.mp4
+projects/*/renders/.sheet_tmp/
+projects/*/refs/*.mp4
